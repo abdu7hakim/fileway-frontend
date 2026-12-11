@@ -6,11 +6,20 @@ const api = axios.create({
   baseURL: API_BASE_URL,
 })
 
-export async function uploadFile(file, onUploadProgress) {
+export function createRoom(roomId) {
+  return api.post('/api/room/create', roomId ? { roomId } : {})
+}
+
+export function joinRoom(code) {
+  return api.post('/api/room/join', { code })
+}
+
+export async function uploadFile(file, roomId, onUploadProgress) {
   const formData = new FormData()
   formData.append('file', file)
 
   const response = await api.post('/api/upload', formData, {
+    params: { roomId },
     onUploadProgress: (event) => {
       if (event.total) {
         onUploadProgress?.(Math.round((event.loaded * 100) / event.total))
