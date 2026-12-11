@@ -1,11 +1,6 @@
 import axios from 'axios'
 
-export function getBackendBaseUrl() {
-  if (typeof window === 'undefined') return ''
-  return window.location.origin
-}
-
-export const API_BASE_URL = getBackendBaseUrl()
+export const API_BASE_URL = 'https://fileway-backend-4yrz.onrender.com'
 
 const api = axios.create({
   baseURL: API_BASE_URL,
